@@ -210,7 +210,7 @@ The saved processed/block128/stats.json:
 ## Results and observations
 
 1. **About a third of the raw lines were empty.** 12,951 of the 36,718 train lines (35%) and 1,299 of the 3,760 validation lines were empty.
-2. **Less data was lost.** My pipeline made 24 more training blocks than the original (18,691 against 18,667), which is 3,072 more tokens. 629 of those are the new end of text tokens, and the rest is text that the original threw away in its leftovers from each batch.
+2. **Less data was lost.** My pipeline made 24 more training blocks than the original (18,691 against 18,667), which is 3,072 more tokens. 629 of those are the new end of text tokens, and the rest is mostly text that the original threw away in its leftovers from each batch.
 3. **Only one partial block is dropped per split.** With block size 128 that was 65 tokens on train and 53 on validation, out of almost 2.4 million train tokens.
 4. **Block size trades number of examples for length.** Going from 128 to 512 tokens cut the train blocks from 18,691 to 4,672. The dropped tokens on train went up from 65 to 449, because a longer block leaves a bigger leftover at the end, but it is still a tiny part of the data.
 5. **Saving the processed data made reruns fast**, because the second run did not need to download, tokenize or group anything.
